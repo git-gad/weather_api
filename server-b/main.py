@@ -1,6 +1,9 @@
 from fastapi import FastAPI, Body
 from typing import Any
 import pandas as pd
+import requests
+
+SERVER_C_URI = 'http://server-c:8000/records'
 
 app = FastAPI()
 
@@ -22,9 +25,25 @@ def clean_data(data: Any = Body(...)):
         labels=['windy', 'calmy']
     )
     
+    df = df.rename(columns={
+    "wind_status": "wind_category"
+    })
+    
+    json_data = df.to_dict(orient='records')
+    
+    print(json_data)
+    print(type(json_data))
+    
+    r = requests.post(f'{SERVER_C_URI}', json=json_data)
+    
+    print(r.status_code)
+    print(r.text)
+    
     return {
         'mess': 'ok'
     }
+    
+
     
 if __name__ == '__main__':
     import uvicorn

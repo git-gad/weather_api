@@ -3,7 +3,7 @@ from fastapi import FastAPI
 import requests
 from fastapi.encoders import jsonable_encoder
 
-SERVER_B_URI = ''
+SERVER_B_URI = 'http://server-b:8000'
 
 app = FastAPI()
 
@@ -13,7 +13,7 @@ def send_weather_data(city: str):
     
     json_data = jsonable_encoder(data)
     
-    r = requests.post('http://localhost:8001/cleaner', json=json_data)
+    r = requests.post(f'{SERVER_B_URI}/cleaner', json=json_data)
 
     print(r.status_code)
     print(r.text)

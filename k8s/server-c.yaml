@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: server-c
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: server-c
+  template:
+    metadata:
+      labels:
+        app: server-c
+    spec:
+      containers:
+        - name: server-c
+          image: gaddock/server-c:1.2
+          ports:
+            - containerPort: 8000
+          env:
+            - name: MYSQL_HOST
+              value: mysql
+            - name: MYSQL_PORT
+              value: "3306"
+            - name: MYSQL_DB
+              value: weather_db
+            - name: MYSQL_USER
+              value: app_user
+            - name: MYSQL_PASSWORD
+              value: secret
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: server-c
+spec:
+  type: ClusterIP
+  selector:
+    app: server-c
+  ports:
+    - port: 8000
+      targetPort: 8000
